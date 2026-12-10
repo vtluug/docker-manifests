@@ -16,7 +16,7 @@ server {
 
     large_client_header_buffers 4 16k;
     location / {
-        rewrite ^(.*/)$ $1index.html break;
+        rewrite ^(.*/)$ $1index.html;
         proxy_pass https://vtluug.org/~coolcuber/coolcuber.com/pages/;
         proxy_redirect /~coolcuber/coolcuber.com/pages/ /;
         proxy_set_header Host vtluug.org;
