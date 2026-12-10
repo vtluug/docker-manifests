@@ -14,11 +14,11 @@ server {
 
     include /config/nginx/ssl.conf;
 
+    error_page 404 /not-found.html;
+
     large_client_header_buffers 4 16k;
     location / {
-        rewrite ^(.*/)$ $1index.html break;
         proxy_pass https://vtluug.org/~coolcuber/coolcuber.com/pages/;
-        proxy_redirect /~coolcuber/coolcuber.com/pages/ /;
         proxy_set_header Host vtluug.org;
         proxy_ssl_server_name on;
         proxy_ssl_name vtluug.org;
@@ -27,6 +27,9 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
 
         proxy_intercept_errors on;
-        error_page 404 /not-found.html;
+    }
+
+    location /not-found.html {
+        internal;
     }
 }
